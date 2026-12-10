@@ -1,23 +1,30 @@
 :root {
-  --cream: #fff4ba;                 /* judul, label, ikon */
-  --white: #ffffff;                 /* nama tim: Vi-Rose Research Team */
-  --muted: #c9bcbc;                 /* deskripsi */
-  --line: rgba(255, 244, 186, .14);
-  --bg-deep: #3b0d10;
-  --bg-wine: #3b0d10;
 
+  --cream: #fff4ba;                 /* judul, label, ikon */
+  --white: #ffffff;                 
+  --muted: #fbf0c4;                 /* deskripsi */
+  --line: rgba(255, 244, 186, .55); /* garis pemisah footer */
+  --bg-top: #04183a;                
+  --bg-mid: #08285a;
+  --bg-low: #0f3a75;
+  --bg-bottom: #1a4d90;             
+  --bg-deep: #04183a;
+  --glow: 48, 112, 200;             /* RGB untuk lingkaran di belakang maskot */
 
   --icon-filter: brightness(0) invert(1) sepia(99%) saturate(539%) hue-rotate(-28deg) brightness(100%);
 
   --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bebas Neue", "Plus Jakarta Sans", Impact, sans-serif;
   --vh: 1vh;
-
 
   --logo-pad: .2;
 
-
   --shell-pad: clamp(12px, 2.2vw, 36px);
   --card-pad: clamp(24px, 3.2vw, 52px);
+
+
+  --cloud-r: clamp(190px, min(34vw, calc(var(--vh) * 46)), 660px);
+  --cloud-l: clamp(160px, min(28.3vw, calc(var(--vh) * 38)), 560px);
 }
 
 @supports (height: 100dvh) {
@@ -40,17 +47,64 @@ body {
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  background: radial-gradient(ellipse at 50% 42%, #7a1f2b 0%, #57131d 38%, var(--bg-deep) 72%, #24080c 100%);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 38%, var(--bg-low) 72%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
 }
 img { max-width: 100%; }
 
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("src/Pattern.svg") center / cover no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: .9;
+}
+
 .shell {
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
 }
 
+
+.shell::before,
+.shell::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+
+.shell::before {
+  width: var(--cloud-l);
+  aspect-ratio: 408 / 287;
+  left: calc(var(--cloud-l) * -.46);
+  bottom: calc(var(--cloud-l) * -.08);
+  background-image: url("src/cloud_left.svg");
+  transform: scaleX(-1);
+}
+
+
+.shell::after {
+  width: var(--cloud-r);
+  aspect-ratio: 246 / 287;
+  right: 0;
+  bottom: calc(var(--cloud-r) * -.345);
+  background-image: url("src/cloud_right.svg");
+}
+
 .card {
+  position: relative;
+  z-index: 1;                    
   width: min(100% - 48px, 560px);
   margin-inline: auto;
   display: grid;
@@ -74,7 +128,7 @@ img { max-width: 100%; }
   height: auto;
 }
 
-.brand-name { display: none; }   
+.brand-name { display: none; }
 
 
 .hero {
@@ -87,12 +141,14 @@ img { max-width: 100%; }
   text-align: center;
 }
 
+
 h1 {
   margin: 0 0 clamp(12px, calc(var(--vh) * 2), 20px);
-  font-size: clamp(50px, min(17vw, calc(var(--vh) * 9)), 92px);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -.035em;
+  font-family: var(--font-display);
+  font-size: clamp(72px, min(26vw, calc(var(--vh) * 13)), 150px);
+  font-weight: 400;              
+  line-height: .88;
+  letter-spacing: .01em;
   color: var(--cream);
 }
 
@@ -124,8 +180,8 @@ h1 {
   width: 80%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(226, 29, 53, .38);
-  background: radial-gradient(circle at 50% 45%, rgba(226, 29, 53, .68) 0%, rgba(150, 22, 32, .4) 45%, rgba(59, 13, 16, .12) 78%, transparent 100%);
+  border: 1px solid rgba(var(--glow), .28);
+  background: radial-gradient(circle at 50% 45%, rgba(var(--glow), .5) 0%, rgba(34, 86, 160, .32) 48%, rgba(15, 58, 117, .12) 78%, transparent 100%);
   translate: calc(var(--mx) * -7px) calc(var(--my) * -6px);
   animation: glow 5s ease-in-out infinite;
   z-index: -1;
@@ -138,12 +194,18 @@ h1 {
   width: 98%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px dashed rgba(226, 29, 53, .3);
+  border: 1px dashed rgba(255, 244, 186, .16);
   translate: calc(var(--mx) * -12px) calc(var(--my) * -10px);
   animation: spin 90s linear infinite;
   z-index: -2;
 }
 
+.mascot-hop {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
 
 .mascot {
   width: 100%;
@@ -156,6 +218,21 @@ h1 {
     float 6s ease-in-out .9s infinite;
 }
 
+@keyframes enter {
+  from { opacity: 0; transform: translateY(24px) scale(.92); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes glow {
+  0%, 100% { opacity: .8; scale: 1; }
+  50%      { opacity: 1;  scale: 1.04; }
+}
+@keyframes spin {
+  to { rotate: 360deg; }
+}
 
 
 footer {
@@ -212,7 +289,7 @@ footer {
 
 @media (max-height: 700px) {
   .visual { width: min(72vw, calc(var(--vh) * 33), 420px); }
-  h1 { font-size: clamp(44px, min(15vw, calc(var(--vh) * 8)), 92px); }
+  h1 { font-size: clamp(60px, min(22vw, calc(var(--vh) * 11.5)), 150px); }
 }
 
 @media (max-width: 380px) {
@@ -222,16 +299,13 @@ footer {
 
 @media (min-width: 861px) {
 
-
   :root { --copy-indent: clamp(0px, 4.5vw, 96px); }
-
 
   .shell {
     padding: 0;
     background: none;
   }
 
-  
   .card {
     width: 100%;
     max-width: 1440px;
@@ -287,17 +361,17 @@ footer {
   }
 
   .copy {
-    padding-left: var(--copy-indent);      
+    padding-left: var(--copy-indent);
   }
 
   h1 {
     margin-bottom: clamp(14px, calc(var(--vh) * 3), 26px);
-    font-size: clamp(40px, min(5.2vw, calc(var(--vh) * 10.5)), 84px);
+    font-size: clamp(64px, min(12.6vw, calc(var(--vh) * 18.5)), 200px);
   }
 
   .description {
     margin: 0;
-    font-size: clamp(15px, min(1.3vw, calc(var(--vh) * 2.8)), 18px);
+    font-size: clamp(15px, min(1.3vw, calc(var(--vh) * 2.8)), 19px);
     line-height: 1.7;
   }
 
@@ -305,7 +379,7 @@ footer {
     justify-self: center;
     width: auto;
     max-width: 100%;
-    height: clamp(220px, calc(var(--vh) * 60), 680px);   
+    height: clamp(220px, calc(var(--vh) * 60), 680px);
   }
 
 
@@ -313,8 +387,9 @@ footer {
     align-items: flex-start;
     text-align: left;
     padding-left: var(--copy-indent);
-    padding-top: clamp(10px, calc(var(--vh) * 2.2), 24px);
+    padding-top: clamp(18px, calc(var(--vh) * 4), 40px);
     padding-bottom: clamp(14px, calc(var(--vh) * 3), 30px);
+    border-top: 1px solid var(--line);   /* garis pemisah seperti di desain */
   }
 
   .connect-label {
@@ -325,7 +400,7 @@ footer {
   .socials { justify-content: flex-start; gap: clamp(12px, 1.2vw, 18px); }
   .socials a { width: clamp(24px, calc(var(--vh) * 3.7), 32px); }
 
-  
+
   @supports (container-type: size) {
     .hero {
       container-type: size;
